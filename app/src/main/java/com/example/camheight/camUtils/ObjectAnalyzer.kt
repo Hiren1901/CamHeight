@@ -17,7 +17,8 @@ class ObjectDetectionAnalyzer(
 ) : ImageAnalysis.Analyzer {
     private val detector = ObjectDetection.getClient(
         ObjectDetectorOptions.Builder()
-            .setDetectorMode(ObjectDetectorOptions.STREAM_MODE)
+            .setDetectorMode(ObjectDetectorOptions.SINGLE_IMAGE_MODE)
+            .enableClassification()
             .enableMultipleObjects()
             .build()
     )

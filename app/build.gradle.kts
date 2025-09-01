@@ -42,15 +42,27 @@ android {
 dependencies {
 // splash screen
     implementation("androidx.core:core-splashscreen:1.0.1")
-    val camerax_version = "1.3.4" // latest stable as of 2025
+    val camerax_version = "1.5.0-rc01"
     implementation("com.google.accompanist:accompanist-permissions:0.34.0")
+    implementation("com.google.mlkit:vision-common:17.3.0")
     implementation("com.google.mlkit:object-detection:17.0.0")
+    implementation("androidx.camera:camera-view:1.3.4")
+
     implementation ("androidx.navigation:navigation-compose:2.8.0")
-    implementation("androidx.camera:camera-core:$camerax_version")
-    implementation("androidx.camera:camera-camera2:$camerax_version")
-    implementation("androidx.camera:camera-lifecycle:$camerax_version")
-    implementation("androidx.camera:camera-view:$camerax_version")
-    implementation("androidx.camera:camera-extensions:$camerax_version")
+    // CameraX core library using the camera2 implementation
+    // The following line is optional, as the core library is included indirectly by camera-camera2
+    implementation("androidx.camera:camera-core:${camerax_version}")
+    implementation("androidx.camera:camera-camera2:${camerax_version}")
+    // If you want to additionally use the CameraX Lifecycle library
+    implementation("androidx.camera:camera-lifecycle:${camerax_version}")
+    // If you want to additionally use the CameraX VideoCapture library
+    implementation("androidx.camera:camera-video:${camerax_version}")
+    // If you want to additionally use the CameraX View class
+    implementation("androidx.camera:camera-view:${camerax_version}")
+    // If you want to additionally add CameraX ML Kit Vision Integration
+    implementation("androidx.camera:camera-mlkit-vision:${camerax_version}")
+    // If you want to additionally use the CameraX Extensions library
+    implementation("androidx.camera:camera-extensions:${camerax_version}")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
