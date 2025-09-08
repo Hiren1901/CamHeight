@@ -17,20 +17,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.example.camheight.navigation.AppNavigation
 import com.example.camheight.screens.CameraWithGridScreen
+import com.example.camheight.screens.PaperDetectionScreen
 import com.example.camheight.ui.theme.CamHeightTheme
 
 
 class MainActivity : ComponentActivity() {
+    companion object {
+        init {
+            System.loadLibrary("opencv_java4")
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         installSplashScreen()
+
         setContent {
             CamHeightTheme {
 
                 Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
 //                    onBoardingScreen(events = {})
-                    AppNavigation()
+//                    AppNavigation()
+                    PaperDetectionScreen()
                 }
 
             }

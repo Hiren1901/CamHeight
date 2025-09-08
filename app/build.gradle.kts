@@ -1,3 +1,5 @@
+import org.gradle.kotlin.dsl.implementation
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -47,8 +49,16 @@ dependencies {
     implementation("com.google.mlkit:vision-common:17.3.0")
     implementation("com.google.mlkit:object-detection:17.0.0")
     implementation("androidx.camera:camera-view:1.3.4")
-
+// ML Kit Pose Detection
+    implementation ("com.google.mlkit:pose-detection-accurate:17.0.0")
+    implementation(project(":sdk"))
+// OpenCV for contour detection
+//    implementation ("org.opencv:opencv-android:4.7.0")
     implementation ("androidx.navigation:navigation-compose:2.8.0")
+//    implementation ("com.google.mlkit:document-scanner:16.0.0-beta1")
+    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
+
+    implementation ("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
     // CameraX core library using the camera2 implementation
     // The following line is optional, as the core library is included indirectly by camera-camera2
     implementation("androidx.camera:camera-core:${camerax_version}")

@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "CamHeight"
 include(":app")
- 
+include(":sdk")
